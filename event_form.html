@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{% if editing %}Edit{% else %}Create{% endif %} event{% endblock %}
+{% block content %}<div class="row justify-content-center"><div class="col-lg-8"><div class="card shadow-sm"><div class="card-body p-4"><h1 class="h3 mb-4">{% if editing %}Edit event{% else %}Create an event{% endif %}</h1>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Save event</button> <a class="btn btn-outline-secondary" href="{% url 'event_list' %}">Cancel</a></form></div></div></div></div>{% endblock %}
